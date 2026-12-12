@@ -242,12 +242,17 @@
       document.body.style.overflow = '';
       if (lastFocus) lastFocus.focus();
     }
+    var verb = (document.documentElement.lang || 'es').indexOf('en') === 0 ? 'Enlarge photo: ' : 'Ampliar foto: ';
     items.forEach(function (item) {
       function openThis() { open(visibleItems().indexOf(item)); }
-      item.addEventListener('click', openThis);
-      item.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); openThis(); }
-      });
+      var capEl = item.querySelector('figcaption');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gallery__btn';
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.setAttribute('aria-label', verb + (capEl ? capEl.textContent.trim() : ''));
+      item.appendChild(btn);
+      btn.addEventListener('click', openThis);
     });
     box.querySelector('.lightbox__close').addEventListener('click', close);
     box.querySelector('.lightbox__nav--prev').addEventListener('click', function () { render(index - 1); });

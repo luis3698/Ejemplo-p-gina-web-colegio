@@ -512,15 +512,15 @@ FOOTER = """</main>
         </div>
       </div>
       <div>
-        <h4>{col1}</h4>
+        <p class="footer__title">{col1}</p>
         <ul class="footer__list">{links1}</ul>
       </div>
       <div>
-        <h4>{col2}</h4>
+        <p class="footer__title">{col2}</p>
         <ul class="footer__list">{links2}</ul>
       </div>
       <div>
-        <h4>{col3}</h4>
+        <p class="footer__title">{col3}</p>
         <ul class="footer__list">
           <li>{address}<br>{city}, {region}</li>
           <li><a href="tel:{phone_1_raw}">{phone_1}</a></li>
@@ -541,9 +541,11 @@ FOOTER = """</main>
   </div>
 </footer>
 
+<aside aria-label="{wa_label}">
 <a class="wa" href="https://wa.me/{phone_1_clean}?text={wa_text}"
    target="_blank" rel="noopener noreferrer" aria-label="{wa_label}">{wa}<span>{wa_label}</span></a>
 <button class="to-top" aria-label="{top_aria}">{up}</button>
+</aside>
 <script src="{base}assets/js/main.js" defer></script>
 </body>
 </html>
